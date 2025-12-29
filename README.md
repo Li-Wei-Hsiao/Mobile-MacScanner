@@ -146,6 +146,59 @@ Key Flutter packages used:
 - `package_info_plus`: App version information
 
 
+## MLKit Text Recognition Configuration
+
+### Interface Combination Limit
+
+The app uses Google MLKit for text recognition. Multiple language models can be combined in `android/app/src/main/AndroidManifest.xml`:
+
+**Location**: `AndroidManifest.xml` → `<meta-data android:name="com.google.mlkit.vision.DEPENDENCIES">`
+
+**Recommended Limit**: Maximum 3-5 models
+
+**Current Configuration**: `ocr` (Latin script only)
+
+### Available Models
+- `ocr` - Latin script (English, French, German, Spanish, etc.)
+- `ocr_chinese` - Chinese (Simplified and Traditional)
+- `ocr_devanagari` - Devanagari script (Hindi, Marathi, Nepali)
+- `ocr_japanese` - Japanese
+- `ocr_korean` - Korean
+
+### Combination Examples
+
+**Single Language**:
+```xml
+<meta-data
+    android:name="com.google.mlkit.vision.DEPENDENCIES"
+    android:value="ocr" />
+```
+
+**Multiple Languages**:
+```xml
+<meta-data
+    android:name="com.google.mlkit.vision.DEPENDENCIES"
+    android:value="ocr,ocr_chinese,ocr_japanese" />
+```
+
+### Practical Limitations
+
+**APK Size Impact**:
+- Each model: ~10-30 MB
+- 5 models: ~50-150 MB increase
+
+**Performance Impact**:
+- More models = slower initialization
+- Higher memory usage
+- Potential OOM on low-end devices
+
+**Recommendations**:
+1. Use only the language models you need
+2. For single-language apps, use one model only
+3. Maximum 3-5 models to maintain performance
+4. Test on low-end devices when using multiple models
+
+
 ## License
 
 MIT License
